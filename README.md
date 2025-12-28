@@ -50,6 +50,14 @@ timestamp,latitude,longitude
 ...
 ```
 
+**Alternative Format (Event-based):**
+The system also supports datasets with start/end locations:
+```csv
+ID,eventTimeStart,eventTimeEnd,latStart,lonStart,latEnd,lonEnd
+162,2017-03-22 16:50:25,2017-03-22 17:14:26,38.7735368,-9.168737,38.76522,-9.098054
+...
+```
+
 ## Model Performance Metrics
 
 The system calculates:
@@ -73,14 +81,30 @@ The system calculates:
 - **Folium**: Map visualizations
 - **NumPy**: Numerical computations
 
+## Project Structure
+
+```
+Future-Location-Prediction/
+├── app.py              # Main Streamlit application
+├── utils.py            # Feature engineering and ML utilities
+├── models.py           # Model configurations
+├── main.py             # Alternative entry point
+├── requirements.txt    # Python dependencies
+├── README.md           # Project documentation
+├── pyproject.toml      # Project metadata
+├── .streamlit/         # Streamlit configuration
+│   └── config.toml
+└── .replit             # Replit configuration
+```
+
 ## Notes
 
 - The system uses the Haversine formula to calculate distances in kilometers
 - Models are trained on temporal and spatial patterns
 - Feature engineering automatically handles missing values and creates lag features
 - The application supports datasets of various sizes (samples large datasets for visualization)
+- Results persist across page navigation using Streamlit session state
 
 ## License
 
 This project is open source and available for educational and research purposes.
-
